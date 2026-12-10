@@ -283,6 +283,11 @@
   display: block;
   font-size: 13px;
 }
+.container--form > .wrapper-form > form > .wholesale-recaptcha {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
 .container--form > .wrapper-form > form > .wrapper-btns {
   display: flex;
   justify-content: center;

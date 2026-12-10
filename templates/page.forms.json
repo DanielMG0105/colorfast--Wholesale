@@ -11,7 +11,9 @@
   "sections": {
     "main": {
       "type": "main-forms",
-      "settings": {}
+      "settings": {
+        "recaptcha_site_key": "6Ld2hkQuAAAAACgi6CfgqGzKsWIZ9yXRXSQjgPot"
+      }
     }
   },
   "order": [

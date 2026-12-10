@@ -274,6 +274,12 @@
       <div class="wrapper-msg">
         <span id="view-msg"></span>
       </div>
+      {% if section.settings.recaptcha_site_key != blank %}
+        <div class="wholesale-recaptcha">
+          <div class="g-recaptcha" data-sitekey="{{ section.settings.recaptcha_site_key | escape }}"></div>
+        </div>
+        <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
+      {% endif %}
       <div class="wrapper-btns">
         <a class="hide" href="/">
           <span>Cancel</span>      
@@ -320,7 +326,14 @@
 {% schema %}
   {
     "name": "Section name",
-    "settings": []
+    "settings": [
+      {
+        "type": "text",
+        "id": "recaptcha_site_key",
+        "label": "Google reCAPTCHA site key",
+        "info": "Public key for the reCAPTCHA v2 checkbox. The secret key must never be added to the theme."
+      }
+    ]
   }
 {% endschema %}
 

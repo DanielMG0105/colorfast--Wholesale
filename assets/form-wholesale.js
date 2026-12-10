@@ -167,6 +167,21 @@
             msg(termsAceptColor)        
           }else{  
 
+            var captchaResponse = window.grecaptcha && window.grecaptcha.enterprise && window.grecaptcha.enterprise.getResponse
+              ? window.grecaptcha.enterprise.getResponse()
+              : '';
+
+            if (!captchaResponse) {
+              var captchaMessage = document.getElementById("view-msg");
+              if (captchaMessage) {
+                captchaMessage.style.color = "red";
+                captchaMessage.textContent = "Please complete the CAPTCHA before submitting.";
+              }
+              var captchaWidget = document.querySelector(".wholesale-recaptcha");
+              if (captchaWidget) captchaWidget.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
+
            if(companyMod3.value == ""){
               companyMod3.value = nameMod1.value
             }
@@ -206,7 +221,7 @@
             let formData = new FormData();
 
             document.querySelectorAll("#form-data-wholesale input, #form-data-wholesale textarea, #form-data-wholesale select").forEach(function(el) {
-              if (el.name === "copy" || !el.name) return;
+              if (el.name === "copy" || el.name === "g-recaptcha-response" || !el.name) return;
 
               if (el.type === "checkbox") {
                 formData.set(el.name, el.value);
@@ -243,6 +258,7 @@
             .then(data => {
                 success = true
                 //console.log('File and text uploaded successfully:', data);            
+                if (window.grecaptcha && window.grecaptcha.enterprise) window.grecaptcha.enterprise.reset();
                 document.querySelector("#send-frm-progress span").innerText = "Submit"
                 document.querySelector("body").classList.add("kill-overflow")
                 document.querySelector("#request-send").classList.add("open")
